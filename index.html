@@ -462,9 +462,7 @@ come for the games. stay for the people.</p>
 // dengan API-nya, kita pakai origin saat ini. Kalau file ini dibuka langsung
 // dari disk (file://) atau lewat live-server terpisah waktu development,
 // baru fallback ke localhost:3000.
-const API_BASE_URL = (location.protocol === "http:" || location.protocol === "https:")
-  ? location.origin
-  : "http://localhost:3000";
+const API_BASE_URL = "https://zeka-be.vercel.app";
 
 let adminMode = false;
 let authToken = localStorage.getItem("zeka_admin_token") || null;
