@@ -359,11 +359,8 @@
     <h2 class="section-title">ABOUT <span class="pink-text">US</span></h2>
     <div class="about-text">
       <p>just a bunch of people who love games and decided to make a community out of it.
-
 from random late-night gaming sessions to conversations that have absolutely nothing to do with gaming, this is a place to meet people, find your next teammate, and make new friends along the way.
-
 no matter what you play, there’s always room for one more.
-
 come for the games. stay for the people.</p>
     </div>
   </div>
@@ -458,10 +455,7 @@ come for the games. stay for the people.</p>
 /* =========================================================
    CONFIG
 ========================================================= */
-// Otomatis: karena server.js men-serve halaman ini dari domain yang sama
-// dengan API-nya, kita pakai origin saat ini. Kalau file ini dibuka langsung
-// dari disk (file://) atau lewat live-server terpisah waktu development,
-// baru fallback ke localhost:3000.
+//say kiw kiw yakkk
 const API_BASE_URL = "https://zeka-be.vercel.app";
 
 let adminMode = false;
@@ -477,7 +471,6 @@ async function apiRequest(path, options = {}) {
   const res = await fetch(API_BASE_URL + path, { ...options, headers });
 
   if (res.status === 401) {
-    // token invalid/expired -> paksa logout
     logoutAdmin();
     throw new Error("Sesi admin habis, silakan login lagi.");
   }
@@ -493,8 +486,7 @@ async function apiRequest(path, options = {}) {
 }
 
 /* =========================================================
-   FALLBACK DATA — dipakai kalau backend belum di-deploy/di-set
-   supaya halaman tetap tampil sesuatu, bukan kosong melompong.
+Ini anu, itu lah itu yak
 ========================================================= */
 const fallbackGames = [
   { id: "g1", title: "Apex Legends", cover: "https://placehold.co/400x600/191821/ff0055?text=APEX+LEGENDS" },
@@ -573,7 +565,6 @@ function renderMembers(){
   container.innerHTML = "";
   membersList.forEach((member) => {
     
-    // Cek apakah gambar pakai link http, kalau tidak, tambahkan folder "foto/"
     let imgSrc = member.img;
     if (imgSrc && !imgSrc.startsWith("http")) {
       imgSrc = "foto/" + imgSrc; 
@@ -589,8 +580,7 @@ function renderMembers(){
       <div class="member-img"><img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(member.name)}"></div>
       <div class="member-name">${escapeHtml(member.name)}</div>
     `;
-    
-    // Fallback jika foto tetap tidak ditemukan, ganti jadi huruf inisial
+
     card.querySelector("img").onerror = function(){ 
       this.src = `https://placehold.co/200x200/141319/ff0055?text=${encodeURIComponent((member.name||'Z')[0])}`; 
     };
@@ -611,7 +601,7 @@ function openMemberModal(id){
   const desc = document.getElementById("modalMemberDesc");
   const socialsContainer = document.getElementById("modalSocials");
 
-  // Logika baru: Cek folder foto agar gambar terbaca
+
   let imgSrc = member.img;
   if (imgSrc && !imgSrc.startsWith("http")) {
     imgSrc = "foto/" + imgSrc; 
@@ -620,7 +610,6 @@ function openMemberModal(id){
   img.src = imgSrc; 
   img.alt = member.name;
   
-  // Perbaikan fallback agar memunculkan inisial yang lebih rapi jika foto tetap gagal dimuat
   img.onerror = function(){ 
     this.src = `https://placehold.co/400x400/141319/ff0055?text=${encodeURIComponent((member.name||'Z')[0])}`; 
   };
@@ -720,7 +709,7 @@ function setAdminMode(on){
   const icon = document.getElementById("adminFabIcon");
   fab.classList.toggle("is-active", on);
   icon.className = on ? "fas fa-unlock" : "fas fa-lock";
-  renderEvents(); // re-render for empty-state text change
+  renderEvents(); 
 }
 
 function logoutAdmin(){
@@ -772,7 +761,6 @@ async function attemptLogin(){
   }
 }
 
-// Kalau ada token tersimpan dari sesi sebelumnya, cek masih valid atau tidak
 async function restoreSessionIfAny(){
   if(!authToken) return;
   try {
@@ -785,7 +773,7 @@ async function restoreSessionIfAny(){
 }
 
 /* =========================================================
-   GENERIC FORM MODAL (dipakai untuk game / member / event)
+buat untuk game gambar dan event
 ========================================================= */
 let currentFormConfig = null;
 
@@ -1002,11 +990,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   await loadAllData();
   await restoreSessionIfAny();
 
-  // Member detail modal events
   document.getElementById("modalClose")?.addEventListener("click", closeMemberModal);
   document.querySelector("#memberModal .modal-overlay")?.addEventListener("click", closeMemberModal);
 
-  // Admin login modal events
   document.getElementById("adminFab").addEventListener("click", () => {
     if(adminMode){ logoutAdmin(); } else { openLoginModal(); }
   });
@@ -1017,7 +1003,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("loginPassword").addEventListener("keydown", (e) => { if(e.key === "Enter") attemptLogin(); });
   document.getElementById("loginUsername").addEventListener("keydown", (e) => { if(e.key === "Enter") attemptLogin(); });
 
-  // Generic form modal events
   document.getElementById("formClose").addEventListener("click", closeFormModal);
   document.getElementById("formCancel").addEventListener("click", closeFormModal);
   document.querySelector("#formModal .zmodal-overlay").addEventListener("click", closeFormModal);
@@ -1028,7 +1013,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     if(ok !== false) closeFormModal();
   });
 
-  // Add buttons
   document.getElementById("addGameBtn").addEventListener("click", () => openGameForm(null));
   document.getElementById("addMemberBtn").addEventListener("click", () => openMemberForm(null));
   document.getElementById("addEventBtn").addEventListener("click", () => openEventForm(null));
